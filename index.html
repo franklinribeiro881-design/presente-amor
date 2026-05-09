@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Meu Amor</title>
+    <style>
+        body {
+            background-color: #ffeef2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            color: #d63384;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            max-width: 400px;
+            z-index: 10;
+        }
+
+        h1 { font-size: 24px; }
+        p { font-size: 18px; }
+
+        .btn {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            background-color: #ff758f;
+        }
+
+        #mensagem-final {
+            display: none;
+        }
+
+        .coracao {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            user-select: none;
+            animation: flutuar 4s linear infinite;
+        }
+
+        @keyframes flutuar {
+            from { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            to { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="jogo">
+        <div id="etapa1">
+            <h1>Oi, princesa! ❤️</h1>
+            <p>Eu preparei uma surpresa rápida para você. Está pronta?</p>
+            <button class="btn" onclick="proximaEtapa(2)">Sim, estou! 😍</button>
+        </div>
+
+        <div id="etapa2" style="display:none;">
+            <h1>Uma pergunta importante...</h1>
+            <p>Você sabia que é a pessoa mais incrível que eu já conheci?</p>
+            <button class="btn" onclick="proximaEtapa(3)">Eu desconfiava... 😊</button>
+            <button class="btn" onclick="proximaEtapa(3)">Agora eu sei! 😳</button>
+        </div>
+
+        <div id="etapa3" style="display:none;">
+            <h1>Obrigado por tudo!</h1>
+            <p>Clique no botão abaixo para receber seu prêmio:</p>
+            <button class="btn" onclick="mostrarFinal()">Abrir Presente 🎁</button>
+        </div>
+
+        <div id="mensagem-final">
+            <h1>Você ganhou:</h1>
+            <p style="font-weight: bold; font-size: 22px;">UM VALE-JANTAR E MUITOS BEIJOS! 💋</p>
+            <p>Amo você demais!</p>
+        </div>
+    </div>
+
+    <script>
+        function proximaEtapa(n) {
+            document.getElementById('etapa' + (n-1)).style.display = 'none';
+            document.getElementById('etapa' + n).style.display = 'block';
+        }
+
+        function mostrarFinal() {
+            document.getElementById('etapa3').style.display = 'none';
+            document.getElementById('mensagem-final').style.display = 'block';
+            soltarCoracoes();
+        }
+
+        function soltarCoracoes() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const coracao = document.createElement('div');
+                    coracao.classList.add('coracao');
+                    coracao.innerHTML = '❤️';
+                    coracao.style.left = Math.random() * 100 + 'vw';
+                    coracao.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                    document.body.appendChild(coracao);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
